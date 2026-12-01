@@ -8,7 +8,7 @@
 # frontend image.
 
 # ---- build: install with the lockfile, compile, then drop the dev dependencies ----
-FROM public.ecr.aws/docker/library/node:24.21.0-trixie-slim@sha256:173f125896c3b47ddf056734c7ea789d04595a6a08769a8f78e0df642781fb66 AS build
+FROM public.ecr.aws/docker/library/node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
 # On the agents' engine npm reaches the registry only through the egress proxy: the build passes H4_BUILD_PROXY as
 # the HTTP_PROXY and HTTPS_PROXY build arguments (contracts/env-files.md §2). Those are Docker's predefined proxy
 # arguments, which RUN sees without an ARG line, so they stay out of the image history; the runtime stage has no
@@ -29,7 +29,7 @@ RUN npm run build -w services/gateway \
  && if [ -d services/gateway/node_modules ]; then cp -a services/gateway/node_modules /out/services/gateway/; fi
 
 # ---- runtime: the compiled gateway, its production dependencies, and its migrations, as the node user ----
-FROM public.ecr.aws/docker/library/node:24.21.0-trixie-slim@sha256:173f125896c3b47ddf056734c7ea789d04595a6a08769a8f78e0df642781fb66
+FROM public.ecr.aws/docker/library/node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
 ENV NODE_ENV=production
 COPY --from=build /out /app
 COPY services/gateway/migrations /app/services/gateway/migrations
