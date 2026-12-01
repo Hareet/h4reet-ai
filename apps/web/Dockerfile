@@ -38,7 +38,7 @@ FROM scratch AS twin-assets
 FROM scratch AS ui-assets
 
 # ---- install: the workspace's dependencies from the lockfile, and what the builds read ----
-FROM public.ecr.aws/docker/library/node:24.21.0-trixie-slim@sha256:173f125896c3b47ddf056734c7ea789d04595a6a08769a8f78e0df642781fb66 AS install
+FROM public.ecr.aws/docker/library/node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS install
 # On the agents' engine npm reaches the registry only through the egress proxy: web_image.py passes H4_BUILD_PROXY as
 # the HTTP_PROXY and HTTPS_PROXY build arguments, Docker's predefined proxy arguments, which RUN sees without an ARG
 # line and which stay out of the image history. On host stacks they are empty.
