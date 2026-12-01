@@ -5,7 +5,7 @@
 # Both stages use the same base, pinned by digest. There is no `# syntax=` line: it would pull an unpinned frontend.
 
 # ---- build: install with the lockfile, compile, then drop the dev dependencies ----
-FROM public.ecr.aws/docker/library/node:24.21.0-trixie-slim@sha256:173f125896c3b47ddf056734c7ea789d04595a6a08769a8f78e0df642781fb66 AS build
+FROM public.ecr.aws/docker/library/node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
 # On the agents' engine npm reaches the registry only through the egress proxy, as HTTP_PROXY and HTTPS_PROXY, Docker's
 # predefined build arguments, which stay out of the image history; the runtime stage has no RUN.
 ENV NPM_CONFIG_UPDATE_NOTIFIER=false NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=false
@@ -24,7 +24,7 @@ RUN npm run build -w services/relay \
  && if [ -d services/relay/node_modules ]; then cp -a services/relay/node_modules /out/services/relay/; fi
 
 # ---- runtime: the compiled relay and its production dependencies, as the node user ----
-FROM public.ecr.aws/docker/library/node:24.21.0-trixie-slim@sha256:173f125896c3b47ddf056734c7ea789d04595a6a08769a8f78e0df642781fb66
+FROM public.ecr.aws/docker/library/node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
 ENV NODE_ENV=production
 COPY --from=build /out /app
 WORKDIR /app/services/relay
